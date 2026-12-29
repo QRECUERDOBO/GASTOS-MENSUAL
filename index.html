@@ -38,7 +38,7 @@ nav button{flex:1}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px);background:var(--a1);color:#000;border-radius:16px;padding:10px 14px;font-weight:600;display:none;justify-content:space-between;align-items:center;z-index:9}
 #pet{display:flex;gap:12px;align-items:center;cursor:pointer}
 #pet{flex-direction:column;text-align:center;overflow:hidden}
-#face{display:block;width:150px;height:180px}
+#face{display:block;width:100%;max-width:260px;aspect-ratio:220/180}
 #alerta{position:fixed;left:24px;right:24px;top:35%;background:var(--a3);color:#000;border-radius:24px;padding:24px;text-align:center;font-size:22px;font-weight:800;z-index:10;display:none;pointer-events:none}
 .jump{animation:jump .6s}
 @keyframes jump{35%{transform:translateY(-16px) rotate(-12deg) scale(1.2)}70%{transform:rotate(10deg)}}
@@ -282,13 +282,13 @@ function pet(){
   const tramos=Math.floor(sum(inMonth(now.getMonth(),now.getFullYear()))/500);
   const mes=sum(inMonth(now.getMonth(),now.getFullYear())), rgb=mes<1000?'0,212,120':mes<=2000?'255,209,0':'255,70,70';
   $('pet').style.background=`rgba(${rgb},.22)`;$('pet').style.borderColor=`rgb(${rgb})`;
-  const base=budget||3000, quedan=Math.max(0,60-Math.ceil(mes/base*60));
+  const quedan=Math.max(0,50-Math.floor((mes+0.001)/300));
   let monedas='';
   for(let i=0;i<quedan;i++){
-    const fila=Math.floor(i/6), x=32+(i%6)*17+(fila%2?4:-2), y=164-fila*11;
-    monedas+=`<ellipse cx="${x}" cy="${y}" rx="10" ry="6.5" fill="#ffd166" stroke="#a87b10" stroke-width="1.5"/>`;
+    const fila=Math.floor(i/7), x=32+(i%7)*26+(fila%2?3:-3), y=164-fila*13;
+    monedas+=`<ellipse cx="${x}" cy="${y}" rx="13" ry="8" fill="#ffd166" stroke="#a87b10" stroke-width="2"/>`;
   }
-  $('face').innerHTML=`<svg viewBox="0 0 150 180" role="img" aria-label="Frasco con ${quedan} de 60 quintos">${monedas}<rect x="36" y="6" width="78" height="18" rx="5" fill="#8a8aa8"/><path d="M42 24V34Q16 44 16 66V154Q16 176 40 176H110Q134 176 134 154V66Q134 44 108 34V24" fill="#74b9ff18" stroke="#cfe8ff" stroke-width="4"/></svg>`;
+  $('face').innerHTML=`<svg viewBox="0 0 220 180" role="img" aria-label="Frasco con ${quedan} de 50 quintos">${monedas}<rect x="48" y="6" width="124" height="18" rx="5" fill="#8a8aa8"/><path d="M54 24V34Q12 42 12 68V154Q12 176 36 176H184Q208 176 208 154V68Q208 42 166 34V24" fill="#74b9ff18" stroke="#cfe8ff" stroke-width="4"/></svg>`;
   $('say').textContent=uso>1?'¡Ay! Pasamos el presupuesto.':uso>.8?'Cuidado, queda poquito.':hoy?'¡Vas muy bien!':'Todavía no anotaste nada hoy.';
   $('streak').textContent=`🔥 Racha: ${r} ${r===1?'día':'días'}. Nivel: ${nivel}`;
 }
