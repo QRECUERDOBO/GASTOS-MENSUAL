@@ -282,12 +282,15 @@ function pet(){
   const tramos=Math.floor(sum(inMonth(now.getMonth(),now.getFullYear()))/500);
   const mes=sum(inMonth(now.getMonth(),now.getFullYear())), rgb=mes<1000?'0,212,120':mes<=2000?'255,209,0':'255,70,70';
   $('pet').style.background=`rgba(${rgb},.22)`;$('pet').style.borderColor=`rgb(${rgb})`;
-  const quedan=Math.max(0,50-Math.floor((mes+0.001)/300));
+  const quedan=Math.max(0,50-Math.floor((mes+0.001)/100));
   let monedas='';
-  for(let i=0;i<quedan;i++){
-    const fila=Math.floor(i/7), x=32+(i%7)*26+(fila%2?3:-3), y=164-fila*13;
-    monedas+=`<ellipse cx="${x}" cy="${y}" rx="13" ry="8" fill="#ffd166" stroke="#a87b10" stroke-width="2"/>`;
-  }
+  let puestas=0;
+  [7,7,7,7,6,6,5,5].forEach((n,fila)=>{
+    for(let j=0;j<n&&puestas<quedan;j++,puestas++){
+      const x=110+(j-(n-1)/2)*26, y=163-fila*15;
+      monedas+=`<ellipse cx="${x}" cy="${y}" rx="14" ry="10" fill="#ffd166" stroke="#a87b10" stroke-width="2"/>`;
+    }
+  });
   $('face').innerHTML=`<svg viewBox="0 0 220 180" role="img" aria-label="Frasco con ${quedan} de 50 quintos">${monedas}<rect x="48" y="6" width="124" height="18" rx="5" fill="#8a8aa8"/><path d="M54 24V34Q12 42 12 68V154Q12 176 36 176H184Q208 176 208 154V68Q208 42 166 34V24" fill="#74b9ff18" stroke="#cfe8ff" stroke-width="4"/></svg>`;
   $('say').textContent=uso>1?'¡Ay! Pasamos el presupuesto.':uso>.8?'Cuidado, queda poquito.':hoy?'¡Vas muy bien!':'Todavía no anotaste nada hoy.';
   $('streak').textContent=`🔥 Racha: ${r} ${r===1?'día':'días'}. Nivel: ${nivel}`;
